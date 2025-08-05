@@ -7,7 +7,8 @@ class SummaryPage extends StatelessWidget {
   final String nationallity;
   final List<String> hobbies;
 
-  SummaryPage({
+  const SummaryPage({
+    super.key,
     required this.name,
     required this.city,
     required this.age,
@@ -27,6 +28,7 @@ class SummaryPage extends StatelessWidget {
             Text('City: $city'),
             Text('Age: $age'),
             Text('Nationallity: $nationallity'),
+            Text("Hobbies : $hobbies"),
           ],
         ),
       ),

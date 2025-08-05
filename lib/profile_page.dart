@@ -14,7 +14,6 @@ class _ProfilePageState extends State<ProfilePage> {
   TextEditingController userAgeController = TextEditingController();
   TextEditingController userNationallityController = TextEditingController();
 
-  // قيم الهوايات المتاحة في dropdown
   List<String> hobbies = ["Reading", "Swimming", "Drawing", "Gaming"];
   String? selectedHobbies;
 
@@ -28,6 +27,15 @@ class _ProfilePageState extends State<ProfilePage> {
         selectedHobbiesList.add(selectedHobbies!);
       });
     }
+  }
+
+  @override
+  void dispose() {
+    userNameController.dispose();
+    userCityController.dispose();
+    userAgeController.dispose();
+    userNationallityController.dispose();
+    super.dispose();
   }
 
   @override
@@ -74,6 +82,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       setState(() {
                         selectedHobbies = value;
                       });
+                      // addHobbies(); // أضف الهواية مباشرة بعد الاختيار
                     },
                     decoration: InputDecoration(labelText: "Select Hobby"),
                   ),
