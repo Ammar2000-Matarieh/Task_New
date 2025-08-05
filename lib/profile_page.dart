@@ -11,41 +11,90 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   TextEditingController userNameController = TextEditingController();
   TextEditingController userCityController = TextEditingController();
-
   TextEditingController userAgeController = TextEditingController();
   TextEditingController userNationallityController = TextEditingController();
 
-  // push the hoppy to a list
-  // List<String> hobbies = [];
+  // قيم الهوايات المتاحة في dropdown
+  List<String> hobbies = ["Reading", "Swimming", "Drawing", "Gaming"];
+  String? selectedHobbies;
+
+  // قائمة لتجميع الهوايات المختارة
+  List<String> selectedHobbiesList = [];
+
+  void addHobbies() {
+    if (selectedHobbies != null &&
+        !selectedHobbiesList.contains(selectedHobbies)) {
+      setState(() {
+        selectedHobbiesList.add(selectedHobbies!);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Profile Page')),
-      body: Center(
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
-              decoration: InputDecoration(labelText: 'the user name'),
+              decoration: InputDecoration(labelText: 'The user name'),
               controller: userNameController,
             ),
             TextField(
-              decoration: InputDecoration(labelText: 'the user city'),
+              decoration: InputDecoration(labelText: 'The user city'),
               controller: userCityController,
             ),
             TextField(
-              decoration: InputDecoration(labelText: 'the user age'),
+              decoration: InputDecoration(labelText: 'The user age'),
               controller: userAgeController,
+              keyboardType: TextInputType.number,
             ),
             TextField(
-              decoration: InputDecoration(labelText: 'the user nationallity'),
+              decoration: InputDecoration(labelText: 'The user nationality'),
               controller: userNationallityController,
             ),
 
-            // dropdown
+            SizedBox(height: 16),
 
-            // button to  add hoppies ( to call the function to add hobbies)
-            SizedBox(height: 100),
+            // Dropdown and Add Button
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedHobbies,
+                    items: hobbies.map((hobby) {
+                      return DropdownMenuItem<String>(
+                        value: hobby,
+                        child: Text(hobby),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedHobbies = value;
+                      });
+                    },
+                    decoration: InputDecoration(labelText: "Select Hobby"),
+                  ),
+                ),
+                SizedBox(width: 10),
+                ElevatedButton(onPressed: addHobbies, child: Text("Add")),
+              ],
+            ),
+
+            SizedBox(height: 20),
+
+            if (selectedHobbiesList.isNotEmpty)
+              Wrap(
+                spacing: 8,
+                children: selectedHobbiesList
+                    .map((hobby) => Chip(label: Text(hobby)))
+                    .toList(),
+              ),
+
+            SizedBox(height: 50),
+
             ElevatedButton(
               child: Text('Save'),
               onPressed: () {
@@ -62,8 +111,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       city: userCity,
                       age: userAge,
                       nationallity: userNationallity,
-                      hobbies:
-                          [], // Assuming hobbies are not used in this example
+                      hobbies: selectedHobbiesList,
                     ),
                   ),
                 );
