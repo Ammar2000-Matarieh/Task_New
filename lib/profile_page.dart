@@ -95,13 +95,20 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(height: 20),
 
             if (selectedHobbiesList.isNotEmpty)
-              Wrap(
-                spacing: 8,
-                children: selectedHobbiesList
-                    .map((hobby) => Chip(label: Text(hobby)))
-                    .toList(),
+              SizedBox(
+                height: 80,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: selectedHobbiesList.length,
+                  itemBuilder: (context, index) {
+                    final hobby = selectedHobbiesList[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Chip(label: Text(hobby)),
+                    );
+                  },
+                ),
               ),
-
             SizedBox(height: 50),
 
             ElevatedButton(
