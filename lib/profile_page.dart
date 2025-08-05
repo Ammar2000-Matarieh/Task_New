@@ -82,7 +82,6 @@ class _ProfilePageState extends State<ProfilePage> {
                       setState(() {
                         selectedHobbies = value;
                       });
-                      // addHobbies(); // أضف الهواية مباشرة بعد الاختيار
                     },
                     decoration: InputDecoration(labelText: "Select Hobby"),
                   ),
